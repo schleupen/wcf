@@ -53,15 +53,28 @@ namespace Microsoft.Tools.ServiceModel.Svcutil
                     string versionString = fullFrameworkName.Substring(i);
                     if ((name == Netfx))
                     {
-                        // net452
-                        if(!versionString.Contains("."))
+                        if (!versionString.Contains("."))
                         {
-                            StringBuilder sb = new StringBuilder(versionString);
-                            for (int j = 1; j < sb.Length; j += 2)
+                            // net100
+                            if (versionString == "100")
                             {
-                                sb.Insert(j, '.');
+                                versionString = "10.0";
                             }
-                            versionString = sb.ToString();
+                            // net110
+                            else if (versionString == "110")
+                            {
+                                versionString = "11.0";
+                            }
+                            else
+                            {
+                                // net80, net90, net461
+                                StringBuilder sb = new StringBuilder(versionString);
+                                for (int j = 1; j < sb.Length; j += 2)
+                                {
+                                    sb.Insert(j, '.');
+                                }
+                                versionString = sb.ToString();
+                            }
                         }
                         // net7.0-windows10.0.19041.0
                         if (versionString.Contains("-"))

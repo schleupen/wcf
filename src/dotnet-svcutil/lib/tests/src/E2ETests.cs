@@ -57,7 +57,7 @@ namespace SvcutilTest
         }
         
         [Theory]
-        [Trait("Category", "BVT")]
+        [Trait("Category", "LocalTest")]
         [InlineData("silent")]
         [InlineData("normal")]
         [InlineData("verbose")]
@@ -74,10 +74,12 @@ namespace SvcutilTest
             TestSvcutil(options);
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "LocalTest")]
         [Theory]
         [InlineData("tfmDefault", null)]
-        [InlineData("tfmNet60", "net6.0")]
+        [InlineData("tfmNet80", "net8.0")]
+        [InlineData("tfmNet90", "net9.0")]
+        [InlineData("tfmNet100", "net10.0")]
         [InlineData("tfmNetstd20", "netstandard2.0")]
         [InlineData("tfmNetstd21", "netstandard2.1")]
         public void TFMBootstrap(string testCaseName, string targetFramework)
@@ -99,7 +101,7 @@ namespace SvcutilTest
             TestSvcutil(options);
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "LocalTest")]
         [Theory]
         [InlineData("XmlSerializer", "-ser XmlSerializer")]
         [InlineData("DataContractSerializer", "-ser DataContractSerializer")]
@@ -126,7 +128,7 @@ namespace SvcutilTest
             TestSvcutil(AppendCommonOptions(options));
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "LocalTest")]
         [Theory]
         [InlineData("badUrl", "http://$NO_REPLACEMENT$^$Simple.svc")]
         [InlineData("badwsdl", "$testCasesPath$/errorScenarios/badwsdl.wsdl.txt")]
@@ -151,7 +153,7 @@ namespace SvcutilTest
             TestSvcutil(AppendCommonOptions(options), expectSuccess: false);
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "LocalTest")]
         [Theory]
         [InlineData("multiDocFullPath", "$wsdlDir$tempuri.org.wsdl")]
         [InlineData("multiDocAll", "$wsdlDir$*")]
@@ -184,7 +186,7 @@ namespace SvcutilTest
             TestSvcutil(AppendCommonOptions(uri));
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "LocalTest")]
         [Theory]
         [InlineData("wildcardNamespace", "-n *,TestNamespace", true)]
         [InlineData("invalidNamespace", "-n *,Invalid/TestNamespace", false)]
@@ -201,9 +203,11 @@ namespace SvcutilTest
             TestSvcutil(dir + " " + url + " " + options, expectSuccess);
         }
 
-        [Trait("Category", "BVT")]
+        [Trait("Category", "LocalTest")]
         [Theory]
-        [InlineData("TypeReuse60", "net6.0")]
+        [InlineData("TypeReuse80", "net8.0")]
+        [InlineData("TypeReuse90", "net9.0")]
+        [InlineData("TypeReuse100", "net10.0")]
         public void TypeReuse(string testCaseName, string targetFramework)
         {
             this_TestCaseName = "TypeReuse";
@@ -253,7 +257,7 @@ namespace SvcutilTest
             return uri;
         }
 
-        [Trait("Category", "BVT")]
+        [Trait("Category", "LocalTest")]
         [Theory]
         [InlineData("UpdateServiceRefDefault", false)]
         [InlineData("UpdateServiceRefBootstrapping", true)]
@@ -278,7 +282,7 @@ namespace SvcutilTest
             TestSvcutil(options, expectSuccess: true);
         }
 
-        [Trait("Category", "BVT")]
+        [Trait("Category", "LocalTest")]
         [Theory]
         [InlineData("UpdateNetPipeServiceRefDefault", false)]
         [InlineData("UpdateNetPipeServiceRefBootstrapping", true)]
@@ -303,7 +307,7 @@ namespace SvcutilTest
             TestSvcutil(options, expectSuccess: true);
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "LocalTest")]
         [Theory]
         [InlineData("UpdateServiceRefOptionsDefault", 1, null, true)]
         [InlineData("UpdateServiceRefOptions Folder With Spaces", 1, null, true)]
@@ -337,7 +341,7 @@ namespace SvcutilTest
             TestSvcutil(options, expectSuccess);
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "LocalTest")]
         [Theory]
         [InlineData("Connected Services/CSServiceReference", false)]
         [InlineData("Connected Services/CSServiceReferenceRoundtrip", true)]
@@ -386,7 +390,7 @@ namespace SvcutilTest
             return dstParamsFile;
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "IntegrativeTest")]
         [Theory]
         [InlineData("BasicAuth.svc", false)]
         [InlineData("BasicHttps.svc", true)]
@@ -407,7 +411,7 @@ namespace SvcutilTest
             WcfRuntimeSvcs(serviceName, expectSuccess);
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "IntegrativeTest")]
         [Theory]
         [InlineData("BasicHttpsTransSecMessCredsUserName.svc", true)]
         public void WcfRuntimeBasicHttpsTransSecMessCredsUserName(string serviceName, bool expectSuccess)
@@ -418,7 +422,7 @@ namespace SvcutilTest
             WcfRuntimeSvcs(serviceName, expectSuccess);
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "IntegrativeTest")]
         [Theory]
         [InlineData("TcpTransSecMessCredsUserName.svc", true)]
         public void WcfRuntimeNettcpTransSecMessCredsUserName(string serviceName, bool expectSuccess)
@@ -433,7 +437,7 @@ namespace SvcutilTest
             TestSvcutil(AppendCommonOptions(uri), expectSuccess);
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "IntegrativeTest")]
         [Theory]
         [InlineData("HttpsTransSecMessCredsUserName.svc", true)]
         public void WsHttpBindingAndws2007HttpBindingTransSecMessCredsUserName(string serviceName, bool expectSuccess)
@@ -444,7 +448,7 @@ namespace SvcutilTest
             WcfRuntimeSvcs(serviceName, expectSuccess);
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "IntegrativeTest")]
         [Theory]
         [InlineData("Saml2IssuedToken.svc/mex", true)]
         public void FederationServiceTest(string serviceName, bool expectSuccess)
@@ -455,7 +459,7 @@ namespace SvcutilTest
             WcfRuntimeSvcs(serviceName, expectSuccess);
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "IntegrativeTest")]
         [Theory]
         [InlineData("Duplex.svc", true)]
         public void WcfRuntimeDuplexCallback(string serviceName, bool expectSuccess)
@@ -466,7 +470,7 @@ namespace SvcutilTest
             WcfRuntimeSvcs(serviceName, expectSuccess);
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "IntegrativeTest")]
         [Theory]
         [InlineData("NetHttp.svc", true)]
         [InlineData("NetHttpWebSockets.svc", true)]
@@ -480,7 +484,7 @@ namespace SvcutilTest
             WcfRuntimeSvcs(serviceName, expectSuccess);
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "IntegrativeTest")]
         [Theory]
         [InlineData("ReliableSessionService.svc", true)]
         public void WcfRuntimeReliableSessionSvc(string serviceName, bool expectSuccess)
@@ -491,7 +495,7 @@ namespace SvcutilTest
             WcfRuntimeSvcs(serviceName, expectSuccess);
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "LocalTest")]
         [Fact]
         public void ContractMemberNamedSystem()
         {
@@ -502,7 +506,7 @@ namespace SvcutilTest
             TestSvcutil(AppendCommonOptions(wsdlFile));
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "LocalTest")]
         [Fact]
         public void MessageContractMemberNamedSystem()
         {
@@ -513,7 +517,7 @@ namespace SvcutilTest
             TestSvcutil(AppendCommonOptions(wsdlFile));
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "LocalTest")]
         [Fact]
         public void ContractTypeNamedReservedKeyword()
         {

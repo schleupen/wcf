@@ -35,7 +35,7 @@ namespace SvcutilTest
         }
 
         [Theory]
-        [Trait("Category", "BVT")]
+        [Trait("Category", "LocalTest")]
         [InlineData("silent")]
         [InlineData("normal")]
         [InlineData("verbose")]
@@ -53,7 +53,7 @@ namespace SvcutilTest
         }
 
         [Theory]
-        [Trait("Category", "BVT")]
+        [Trait("Category", "LocalTest")]
         [InlineData("CS")]
         [InlineData("VB")]
         public void LanguageOption(string lang)
@@ -66,7 +66,7 @@ namespace SvcutilTest
             TestGlobalSvcutil(options);
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "LocalTest")]
         [Theory]
         [InlineData("InternalTypes_DataSetWrapper_NoInternal", false, 0)]
         [InlineData("InternalTypes_DataSetWrapper", true, 1)]
@@ -103,7 +103,7 @@ namespace SvcutilTest
         }
 
         [Theory]
-        [Trait("Category", "BVT")]
+        [Trait("Category", "LocalTest")]
         [InlineData("Project", "--toolContext Project -ntr -tf netcoreapp2.0 -nb")]
         [InlineData("Global", "--toolcontext Global -ntr -tf netcoreapp2.0 -nb")]
         [InlineData("Infrastructure", "-tc Infrastructure -ntr -tf netcoreapp2.0 -nb")]
@@ -120,9 +120,13 @@ namespace SvcutilTest
         }
 
         [Theory]
-        [Trait("Category", "Test")]
+        [Trait("Category", "LocalTest")]
         [InlineData("tfmGlobalDefault", null)]
+        [InlineData("tfmGlobalNet80", "net8.0")]
+        [InlineData("tfmGlobalNet90", "net9.0")]
+        [InlineData("tfmGlobalNet100", "net10.0")]
         [InlineData("tfmGlobalNetstd20", "netstandard2.0")]
+        [InlineData("tfmGlobalNetstd21", "netstandard2.1")]
         public void TFMBootstrapGlobal(string testCaseName, string targetFramework)
         {
             this_TestCaseName = "TFMBootstrapGlobal";
@@ -142,7 +146,7 @@ namespace SvcutilTest
             TestGlobalSvcutil(options);
         }
 
-        [Trait("Category", "BVT")]
+        [Trait("Category", "LocalTest")]
         [Theory]
         [InlineData("FullFramework")]
         public void FullFramework(string testCaseName)
@@ -165,12 +169,12 @@ namespace SvcutilTest
             TestGlobalSvcutil(options, expectSuccess: true);
         }
 
-        [Trait("Category", "BVT")]
+        [Trait("Category", "LocalTest")]
         [Theory]
-        [InlineData("net48")] //System.ServiceModel get referened and CloseAsync() is generated with Target Framework Preprocessor Directive 
-        [InlineData("netstd20")] //WCF package V4.10 get referened and CloseAsync() is generated with TFPD
-        [InlineData("net60")] //WCF package V6.2 get referened and CloseAsync() is generated with TFPD
-        [InlineData("net60net48")] //WCF package V6.2 and System.ServiceModel.dll are referenced conditionally by target and CloseAsync() is generated with TFPD
+        [InlineData("net48")] //System.ServiceModel gets referenced and CloseAsync() is generated with Target Framework Preprocessor Directive 
+        [InlineData("netstd20")] //WCF package V4.10 gets referenced and CloseAsync() is generated with TFPD
+        [InlineData("net80")] //WCF package V6.2 gets referenced and CloseAsync() is generated with TFPD
+        [InlineData("net80net48")] //WCF package V6.2 and System.ServiceModel.dll are referenced conditionally by target and CloseAsync() is generated with TFPD
         public async Task MultiTargetCloseAsyncGeneration(string testCaseName)
         {
             this_TestCaseName = "MultiTargetCloseAsyncGeneration";
@@ -197,7 +201,7 @@ namespace SvcutilTest
             TestGlobalSvcutil(options, expectSuccess: true);
         }
 
-        [Trait("Category", "BVT")]
+        [Trait("Category", "LocalTest")]
         [Fact]
         public async Task MultiTargetTypeReuse()
         {
@@ -227,15 +231,15 @@ namespace SvcutilTest
             TestGlobalSvcutil(options, expectSuccess: true);
         }
 
-        [Trait("Category", "BVT")]
+        [Trait("Category", "LocalTest")]
         [Theory]
-        [InlineData("net6.0", "-elm")]
+        [InlineData("net8.0", "-elm")]
         public async Task ParamsFiles_SDK_TFM(string targetFramework, string extraOptions)
         {
             this_TestCaseName = "ParamsFiles_SDK_TFM";
             TestFixture();
             var testCaseName = $"TF{targetFramework}".Replace(".", "_");
-            InitializeGlobal(testCaseName, targetFramework: "net6.0", g_SdkVersion);
+            InitializeGlobal(testCaseName, targetFramework: "net8.0", g_SdkVersion);
             this_TestCaseProject.TargetFramework = targetFramework;
             await this_TestCaseProject.SaveAsync(this_TestCaseLogger, System.Threading.CancellationToken.None);
 
@@ -246,7 +250,7 @@ namespace SvcutilTest
             var paramsFilePath = Path.Combine(this_TestCaseOutputDir, $"{testCaseName}.params.json");
             var options = new Microsoft.Tools.ServiceModel.Svcutil.SvcutilOptions();
             options.Inputs.Add(new Uri(url));
-            options.References.Add(Microsoft.Tools.ServiceModel.Svcutil.ProjectDependency.FromPackage("Newtonsoft.Json", "13.0.1"));
+            options.References.Add(Microsoft.Tools.ServiceModel.Svcutil.ProjectDependency.FromPackage("Newtonsoft.Json", "13.0.4"));
             options.OutputDir = new DirectoryInfo(this_TestCaseOutputDir);
             options.BootstrapPath = new DirectoryInfo(this_TestCaseBootstrapDir);
             options.NamespaceMappings.Add(new System.Collections.Generic.KeyValuePair<string, string>("*", ns));
@@ -266,7 +270,7 @@ namespace SvcutilTest
             TestGlobalSvcutil(input, expectSuccess: true);
         }
 
-        [Trait("Category", "Test")]
+        [Trait("Category", "LocalTest")]
         [Fact]
         public void ReuseIXmlSerializableType()
         {
@@ -280,7 +284,7 @@ namespace SvcutilTest
             TestGlobalSvcutil(options);
         }
 
-        [Trait("Category", "BVT")]
+        [Trait("Category", "LocalTest")]
         [Theory]
         [InlineData("LegacyNonGeneric", "System.Collections.ArrayList", "System.Collections.Hashtable")]
         [InlineData("GenericBaseline", "System.Collections.Generic.List`1", "System.Collections.Generic.Dictionary`2")]

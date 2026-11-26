@@ -73,6 +73,7 @@ namespace SvcutilTest
             _replacements.Add(new ReplaceInfo(testCasesPath, "$testCasesPath$"));
             _replacements.Add(new ReplaceInfo(testCasesPath.Replace('\\', '/'), "$testCasesPath$"));
             _replacements.Add(new ReplaceInfo(testCasesPath.Replace("\\", "\\\\"), "$testCasesPath$"));
+            _replacements.Add(new ReplaceInfo(@"\.\./.+/wcf/src/dotnet-svcutil/lib/tests/TestCases", "$testCasesPath$") { UseRegex = true });
             _replacements.Add(new ReplaceInfo(projectPath, "$projectPath$"));
             _replacements.Add(new ReplaceInfo(projectPath.Replace('\\', '/'), "$projectPath$"));
             _replacements.Add(new ReplaceInfo(projectPath.Replace("\\", "\\\\"), "$projectPath$"));

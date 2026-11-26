@@ -67,7 +67,7 @@ namespace SvcutilTest
             UnitTestSvcutil(options, expectSuccess: false);
         }
 
-        [Trait("Category", "UnitTest")]
+        [Trait("Category", "IntegrativeTest")]
         [Theory]
         [InlineData("wsdlQuery", "BasicService1.svc?wsdl")]
         [InlineData("singleWsdlQuery", "BasicService1.svc?singlewsdl")]
@@ -135,9 +135,14 @@ namespace SvcutilTest
         [Theory]
         [InlineData("tfmDefault", null, true)]
         [InlineData("tfm20", "netcoreapp2.0", true)]
-        [InlineData("tfm100", "netcoreapp100.0", true)]
+        [InlineData("tfm21", "netcoreapp2.1", true)]
         [InlineData("tfm45", "net45", true)]
-        [InlineData("net90", "net90", true)]
+        [InlineData("tfm461", "net461", true)]
+        [InlineData("tfm472", "net472", true)]
+        [InlineData("tfm48", "net48", true)]
+        [InlineData("tfm80", "net80", true)]
+        [InlineData("tfm90", "net90", true)]
+        [InlineData("tfm100", "net100", true)]
         [InlineData("badTFM", "badTFM", false)]
         public void TFM(string testCaseName, string targetFramework, bool expectSuccess)
         {
